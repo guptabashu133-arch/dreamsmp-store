@@ -129,7 +129,7 @@ function home() {
     <div class="sec-t"><div><h2>Questions</h2></div></div>
     <details><summary>How long does delivery take?</summary><p>Usually under a minute after the payment is confirmed. Be online on ${D.ip}. If you were offline, you get it the next time you join.</p></details>
     <details><summary>I play on Bedrock. What name do I use?</summary><p>Choose "Bedrock Edition" when you log in and type your gamertag. On DreamSMP Bedrock names start with a dot (.) and spaces become _ . The store adds this for you.</p></details>
-    <details><summary>How often can I claim my rank kit?</summary><p>Every rank has its own kit (/kit star1 to /kit star4). You can claim it again every 4 days.</p></details>
+    <details><summary>How often can I claim my rank kit?</summary><p>Every rank has its own kit (/kit star1 to /kit star4). You can claim it one time only.</p></details>
     <details><summary>Can I buy something for a friend?</summary><p>Yes. Log in with your friend's username before checkout and the items go to them.</p></details>
     <details><summary>Can I get a refund?</summary><p>Everything is digital and given right away, so purchases are final. If something did not arrive, contact us and we will fix it. See the <a href="refund.html">Refund Policy</a>.</p></details>
   </div></section>
@@ -159,7 +159,7 @@ function kitStats(slug) {
     has: it => k.some(i => i[0] === it) };
 }
 function ranks() {
-  main.innerHTML = phead('Ranks', 'Every rank gives you a rank tag and its own big kit you can claim every 4 days. Hover the items to see every enchantment.', `<span class="title" style="font-size:44px;color:#C77DFF;width:auto;height:auto">✯</span>`) +
+  main.innerHTML = phead('Ranks', 'Every rank gives you a rank tag and its own big kit you can claim one time only. Hover the items to see every enchantment.', `<span class="title" style="font-size:44px;color:#C77DFF;width:auto;height:auto">✯</span>`) +
     layout(`
     <div class="rtabs" id="rtabs">${Object.entries(D.ranks).map(([s, r]) => `<button class="rtab" data-rank="${s}" style="--c:${r.color}"><span>${r.stars}</span>${r.name}</button>`).join('')}</div>
     <div id="rview"></div>
@@ -175,7 +175,7 @@ function ranks() {
           <div class="chat"><span class="rk">[${r.stars}]</span> ${esc(a ? a.name : 'You')}<span class="msg">: gg, just got my kit!</span></div>
           <ul class="perks">
             <li><span><b>[${r.stars}] rank tag</b> next to your name in chat and tab</span></li>
-            <li><span><b>/kit ${s}</b>: the full kit on the right, again <b>every 4 days</b></span></li>
+            <li><span><b>/kit ${s}</b>: the full kit on the right, <b>one time only</b></span></li>
             <li><span>${st.armor} armor set with Mending</span></li>
             <li><span><b>${st.spawners} spawners</b>, ${st.totems} totems and ${st.crystals} end crystals in every kit</span></li>
             ${st.has('elytra') ? '<li><span>Elytra, Mace, Trident and Spear included</span></li>' : ''}
@@ -185,7 +185,7 @@ function ranks() {
           <div class="upg">One rank at a time in the cart.</div>
         </div>
       </div>
-      <div class="kit-wrap"><div class="scr-bar"><b>/KIT ${s.toUpperCase()}</b><span>Claim again every 4 days</span></div>
+      <div class="kit-wrap"><div class="scr-bar"><b>/KIT ${s.toUpperCase()}</b><span>One time only</span></div>
         <div class="in"><p class="note">The exact kit from our server. Hover or tap an item to see its enchantments.</p>
         ${slotsHtml(D.kits[s], { title: r.name + ' Kit' })}</div>
         <dl class="nums"><div><dt>spawners</dt><dd>${st.spawners}</dd></div><div><dt>totems</dt><dd>${st.totems}</dd></div><div><dt>golden apples</dt><dd>${st.egap + st.gap}</dd></div><div><dt>XP bottles</dt><dd>${st.xp}</dd></div></dl>
@@ -200,7 +200,7 @@ function ranks() {
       ${row('Armor', t => t.armor)}${row('Sword', t => t.sharp)}${row('Crossbow', t => yes(t.has('crossbow')))}${row('Mace', t => yes(t.has('mace')))}${row('Trident', t => yes(t.has('trident')))}${row('Spear', t => yes(t.has('netherite_spear')))}${row('Elytra + rockets', t => yes(t.has('elytra')))}
       ${row('Spawners', t => `<b>${t.spawners}</b>`)}${row('Totems', t => t.totems)}${row('Enchanted gapples', t => t.egap || '—')}${row('Golden apples', t => t.gap)}${row('End crystals', t => t.crystals)}${row('XP bottles', t => t.xp)}
       ${row('Extra', (t, s) => ({ star1: 'Iron, logs, food', star2: '16 diamonds, 64 iron', star3: '2 netherite ingots, 32 diamonds', star4: 'Beacon + 2 shulker boxes' })[s])}
-      ${row('Kit cooldown', () => '4 days')}
+      ${row('Kit claims', () => 'One time')}
       <tr><td>Price</td>${S.map(s => { const p = X.PK[D.ranks[s].pkg]; return `<td class="${s === 'star4' ? 'best' : ''}">${p ? `<b class="title" style="font-size:1.8rem">${usd(p.total_price)}</b><br><s style="color:#777">${usd(X.orig(p))}</s>` : ''}<br><button class="btn btn-main btn-sm" data-add="${D.ranks[s].pkg}" style="margin-top:8px">Add</button></td>`; }).join('')}</tr></table>`;
   };
   $('#rtabs').addEventListener('click', e => { const b = e.target.closest('[data-rank]'); if (b) show(b.dataset.rank); });

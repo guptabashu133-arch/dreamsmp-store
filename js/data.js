@@ -14,7 +14,7 @@ window.DS = {
   bedrockPrefix: '.',
 
   cats: {
-    ranks: { id: 3529302, name: 'Ranks', page: 'ranks.html', icon: 'nether_star', blurb: 'Rank tag + a full kit every 4 days' },
+    ranks: { id: 3529302, name: 'Ranks', page: 'ranks.html', icon: 'nether_star', blurb: 'Rank tag + a full kit, one time only' },
     crates: { id: 3529305, name: 'Crate Keys', page: 'crates.html', icon: 'tripwire_hook', blurb: 'Custom armor, spawners and OP loot' },
     coins: { id: 3529306, name: 'Coins', page: 'coins.html', icon: 'gold_nugget', blurb: 'Spend them in the coin shop' },
     items: { id: 3529307, name: 'Items', page: 'items.html', icon: 'mace', blurb: 'Elytra, OP Mace, money and land' }
