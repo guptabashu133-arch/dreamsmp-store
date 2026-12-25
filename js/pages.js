@@ -82,7 +82,7 @@ function home() {
     ${floats.map(([it, x, y], i) => `<span class="float-item" style="left:${x}%;top:${y}%;animation-delay:${i * .8}s">${icon(it, true)}</span>`).join('')}
     <div class="hero-in">
       <div>
-        <span class="tag">🎄 Christmas Sale · 35% off everything</span>
+        <span class="tag">🎄 ${D.salePct ? `Christmas Sale · ${D.salePct}% off everything` : `Official DreamSMP store`}</span>
         <h1>Dream big.<br><em>Play legendary.</em></h1>
         <p class="lead">Ranks with full kits, crate keys with custom Santa and Frost armor, coins and OP items. Paid safely, given to your player in game.</p>
         <div class="hero-cta"><a class="btn btn-main btn-lg" href="ranks.html">Browse ranks</a><a class="btn btn-ghost btn-lg" href="crates.html">See crate loot</a></div>
@@ -91,7 +91,7 @@ function home() {
       <div class="hero-logo"><img src="img/logo.svg" alt="DreamSMP"><span class="zz" style="right:6%;top:4%;font-size:40px">Z</span><span class="zz" style="right:2%;top:-2%;font-size:30px">z</span><span class="zz" style="right:10%;top:0;font-size:24px">z</span></div>
       <div class="ground"></div>
     </div>
-    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">35%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + 5</dd></div></dl>
+    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + 5</dd></div></dl>
   </div></div></section>
 
   <section class="band"><div class="wrap">
@@ -150,6 +150,7 @@ function home() {
 
 /* ---------------- RANKS ---------------- */
 const ROMAN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const perksOn = () => D.perksLive || location.search === '?perks' ? D.perks : [];
 function kitStats(slug) {
   const k = D.kits[slug]; const n = it => k.filter(i => i[0] === it).reduce((s, i) => s + i[1], 0);
   const armor = k.find(i => /chestplate/.test(i[0]));
@@ -163,7 +164,7 @@ function ranks() {
     layout(`
     <div class="rtabs" id="rtabs">${Object.entries(D.ranks).map(([s, r]) => `<button class="rtab" data-rank="${s}" style="--c:${r.color}"><span>${r.stars}</span>${r.name}</button>`).join('')}</div>
     <div id="rview"></div>
-    <section class="sec rv" style="margin-top:46px"><div class="sec-t"><div><h2>Compare ranks</h2><p>Everything in each kit, side by side.</p></div></div><div class="tbl" id="cmp"></div></section>`);
+    <section class="sec rv" style="margin-top:46px"><div class="sec-t"><div><h2>Compare ranks</h2><p>${perksOn().length ? 'Every kit and every perk' : 'Everything in each kit'}, side by side.</p></div></div><div class="tbl" id="cmp"></div></section>`);
   const show = s => {
     if (!D.ranks[s]) s = 'star4';
     $$('.rtab').forEach(b => b.classList.toggle('on', b.dataset.rank === s));
@@ -179,6 +180,7 @@ function ranks() {
             <li><span>${st.armor} armor set with Mending</span></li>
             <li><span><b>${st.spawners} spawners</b>, ${st.totems} totems and ${st.crystals} end crystals in every kit</span></li>
             ${st.has('elytra') ? '<li><span>Elytra, Mace, Trident and Spear included</span></li>' : ''}
+            ${perksOn().slice(0, 11).filter(k => k[r.stars.length]).map(k => `<li><span>${k[0]}: <b>${k[r.stars.length]}</b></span></li>`).join('')}
             <li><span>Given to your player after payment</span></li>
           </ul>
           ${p ? `<div class="price">${X.priceHtml(p)}</div><button class="btn btn-main btn-lg btn-block" data-add="${r.pkg}" style="margin-top:14px">Add ${r.name} to cart</button>` : '<div class="empty">Loading price…</div>'}
@@ -201,6 +203,7 @@ function ranks() {
       ${row('Spawners', t => `<b>${t.spawners}</b>`)}${row('Totems', t => t.totems)}${row('Enchanted gapples', t => t.egap || '—')}${row('Golden apples', t => t.gap)}${row('End crystals', t => t.crystals)}${row('XP bottles', t => t.xp)}
       ${row('Extra', (t, s) => ({ star1: 'Iron, logs, food', star2: '16 diamonds, 64 iron', star3: '2 netherite ingots, 32 diamonds', star4: 'Beacon + 2 shulker boxes' })[s])}
       ${row('Kit claims', () => 'One time')}
+      ${perksOn().map(k => row(k[0], (t, s) => { const v = k[S.indexOf(s) + 1]; return v === 'Yes' ? yes(1) : v || yes(0); })).join('')}
       <tr><td>Price</td>${S.map(s => { const p = X.PK[D.ranks[s].pkg]; return `<td class="${s === 'star4' ? 'best' : ''}">${p ? `<b class="title" style="font-size:1.8rem">${usd(p.total_price)}</b><br><s style="color:#777">${usd(X.orig(p))}</s>` : ''}<br><button class="btn btn-main btn-sm" data-add="${D.ranks[s].pkg}" style="margin-top:8px">Add</button></td>`; }).join('')}</tr></table>`;
   };
   $('#rtabs').addEventListener('click', e => { const b = e.target.closest('[data-rank]'); if (b) show(b.dataset.rank); });

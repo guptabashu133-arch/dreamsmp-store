@@ -177,7 +177,7 @@ function header() {
   const nav = [['index.html', 'Home', 'grass_block'], ['ranks.html', 'Ranks', 'nether_star'], ['crates.html', 'Crates', 'tripwire_hook'], ['coins.html', 'Coins', 'gold_nugget'], ['items.html', 'Items', 'mace']];
   const navIcon = i => i === 'grass_block' ? `<span style="width:20px;height:20px;display:block">${cube('grass_block_top', 'grass_block_side')}</span>` : `<img class="px" src="${T(i)}" alt="">`;
   return `
-  <div class="strip" id="strip"><div class="strip-in"><span class="pill">-35%</span><span>🎄 <b>${D.saleName}</b> on everything</span><span class="cd" id="cd">ends in <b data-t="d">0d</b><b data-t="h">00h</b><b data-t="m">00m</b><b data-t="s">00s</b></span></div></div>
+  <div class="strip" id="strip"><div class="strip-in"><span class="pill">-${D.salePct}%</span><span>🎄 <b>${D.saleName}</b> on everything</span><span class="cd" id="cd">ends in <b data-t="d">0d</b><b data-t="h">00h</b><b data-t="m">00m</b><b data-t="s">00s</b></span></div></div>
   <header class="hdr"><div class="wrap hdr-in">
     <a class="brand" href="index.html"><img src="img/logo.svg" alt="DreamSMP"><div><b>Dream<span>SMP</span></b><small>OFFICIAL STORE</small></div></a>
     <nav class="nav" id="nav">${nav.map(([h, t, i]) => `<a href="${h}" class="${location.pathname.endsWith(h) || (h === 'index.html' && page === 'home') ? 'on' : ''}">${navIcon(i)}${t}</a>`).join('')}</nav>

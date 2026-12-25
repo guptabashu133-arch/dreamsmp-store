@@ -8,7 +8,11 @@ window.DS = {
   ip: 'play.dreamsmp.fun',
   discord: '',                          // Discord invite link, e.g. https://discord.gg/xxxx
   supportEmail: '',                     // support email shown on policy pages
-  saleEnd: '2026-12-25T18:12:00Z',
+  /* the first one that has not ended is shown (same dates as the sales in Tebex) */
+  sales: [{ pct: 35, end: '2026-12-25T18:12:00Z' }, { pct: 20, end: '2026-12-31T18:29:00Z' }],
+  get sale() { return this.sales.find(s => Date.now() < new Date(s.end)) || { pct: 0, end: 0 }; },
+  get salePct() { return this.sale.pct; },
+  get saleEnd() { return this.sale.end; },
   saleName: 'Christmas Sale',
   inr: 90,
   bedrockPrefix: '.',
@@ -40,6 +44,40 @@ window.DS = {
     7891658: { slug: 'mace', kind: 'item', icon: 'mace', color: '#FF7A45', short: 'Density VII, Breach VII, Wind Burst VII', fb: [0.59, 0.38], hot: 'OP' },
     7891663: { slug: 'money', kind: 'item', icon: 'emerald', color: '#55FF55', short: '$1,000,000 in-game money', fb: [0.25, 0.16] }
   },
+
+  /* false until the perks are live on the server; ranks.html?perks shows them anyway */
+  perksLive: false,
+  /* Rank perks on the server: [name, star1, star2, star3, star4]. '' = not included. */
+  perks: [
+    ["Shop sell price","1.25x","1.5x","1.75x","2x"],
+    ["Spawner sell price","","1.1x","1.25x","1.5x"],
+    ["Auction listings","15","20","40","75"],
+    ["Free crate key every week","","1 Rare","2 Rare","1 Legendary"],
+    ["Free Shift Key every week","","","","1"],
+    ["Extra keys in a key-all","","","+1","+2"],
+    ["Double ore drop chance","","5%","10%","20%"],
+    ["Haste while mining","","","I","II"],
+    ["XP boost","","1.25x","1.5x","2x"],
+    ["XP kept on death","","25%","50%","100%"],
+    ["/tpa and /rtp cooldown","8s","6s","None","None"],
+    ["/rtpqueue and team home cooldown","25s","20s","None","None"],
+    ["Teleport wait","3s","2s","None","None"],
+    ["Claim blocks per hour","125","150","200","300"],
+    ["Homes","4","8","12","24"],
+    ["Vaults","4","8","12","24"],
+    ["/craft, /anvil, /nick, /sit, /lay, /hat","Yes","Yes","Yes","Yes"],
+    ["Coloured chat","Yes","Yes","Yes","Yes"],
+    ["/ec, /smithingtable, /disposal, /crawl","","Yes","Yes","Yes"],
+    ["/stonecutter, /grindstone, /loom","","Yes","Yes","Yes"],
+    ["Coloured item names","","Yes","Yes","Yes"],
+    ["Double jump at spawn, /spin","","","Yes","Yes"],
+    ["Coloured nick","","","Yes","Yes"],
+    ["Own join message","","","Yes","Yes"],
+    ["Kill effects","","","2","All"],
+    ["Fly at spawn","","","","Yes"],
+    ["Particle trail","","","","Yes"],
+    ["Join when the server is full","","","","Yes"]
+  ],
 
   /* Rank kits: [item, count, name, enchants] in the order the kit gives them. */
   kits: {
