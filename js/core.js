@@ -17,7 +17,7 @@ const BLOCKS = {
   beacon: ['beacon', 'beacon'], netherite_block: ['netherite_block', 'netherite_block'], gold_block: ['gold_block', 'gold_block'],
   shulker_box: ['shulker_top', 'shulker_side'], chest: ['chest_top', 'chest_front'], grass_block: ['grass_block_top', 'grass_block_side']
 };
-const GLINT_ALWAYS = /^(enchanted_golden_apple|nether_star|experience_bottle|end_crystal)$/;
+const GLINT_ALWAYS = /^(enchanted_golden_apple|nether_star|breeze_rod|experience_bottle|end_crystal)$/;
 let cubeN = 0;
 function cube(top, side) {
   const id = 'c' + (++cubeN);

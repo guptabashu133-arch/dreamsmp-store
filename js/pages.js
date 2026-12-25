@@ -164,7 +164,7 @@ function ranks() {
     layout(`
     <div class="rtabs" id="rtabs">${Object.entries(D.ranks).map(([s, r]) => `<button class="rtab" data-rank="${s}" style="--c:${r.color}"><span>${r.stars}</span>${r.name}</button>`).join('')}</div>
     <div id="rview"></div>
-    <section class="sec rv" style="margin-top:46px"><div class="sec-t"><div><h2>Compare ranks</h2><p>${perksOn().length ? 'Every kit and every perk' : 'Everything in each kit'}, side by side.</p></div></div><div class="tbl" id="cmp"></div></section>`);
+    <section class="sec rv" style="margin-top:46px"><div class="sec-t"><div><h2>Compare ranks</h2><p>${perksOn().length ? 'Every kit and every perk' : 'Everything in each kit'}, side by side.${perksOn().length && D.perksNote ? ' ' + D.perksNote : ''}</p></div></div><div class="tbl" id="cmp"></div></section>`);
   const show = s => {
     if (!D.ranks[s]) s = 'star4';
     $$('.rtab').forEach(b => b.classList.toggle('on', b.dataset.rank === s));
@@ -181,7 +181,7 @@ function ranks() {
             <li><span><b>${st.spawners} spawners</b>, ${st.totems} totems and ${st.crystals} end crystals in every kit</span></li>
             ${st.has('elytra') ? '<li><span>Elytra, Mace, Trident and Spear included</span></li>' : ''}
             ${perksOn().slice(0, 11).filter(k => k[r.stars.length]).map(k => `<li><span>${k[0]}: <b>${k[r.stars.length]}</b></span></li>`).join('')}
-            <li><span>Given to your player after payment</span></li>
+            <li><span>Given to your player after payment${perksOn().length && D.perksNote ? '. ' + D.perksNote : ''}</span></li>
           </ul>
           ${p ? `<div class="price">${X.priceHtml(p)}</div><button class="btn btn-main btn-lg btn-block" data-add="${r.pkg}" style="margin-top:14px">Add ${r.name} to cart</button>` : '<div class="empty">Loading price…</div>'}
           <div class="upg">One rank at a time in the cart.</div>

@@ -9,7 +9,7 @@ window.DS = {
   discord: '',                          // Discord invite link, e.g. https://discord.gg/xxxx
   supportEmail: '',                     // support email shown on policy pages
   /* the first one that has not ended is shown (same dates as the sales in Tebex) */
-  sales: [{ pct: 35, end: '2026-12-25T18:12:00Z' }, { pct: 20, end: '2026-12-31T18:29:00Z' }],
+  sales: [{ pct: 20, end: '2026-12-31T18:29:00Z' }],
   get sale() { return this.sales.find(s => Date.now() < new Date(s.end)) || { pct: 0, end: 0 }; },
   get salePct() { return this.sale.pct; },
   get saleEnd() { return this.sale.end; },
@@ -26,27 +26,30 @@ window.DS = {
 
   /* package id -> extra info */
   pkg: {
-    7891614: { slug: 'star1', kind: 'rank', icon: 'nether_star', color: '#FFD966', short: 'Starter rank with a full diamond kit', fb: [0.79, 0.51] },
-    7891626: { slug: 'star2', kind: 'rank', icon: 'nether_star', color: '#55FF55', short: 'Prot IV diamond kit and 12 spawners', fb: [4.49, 2.92] },
-    7891629: { slug: 'star3', kind: 'rank', icon: 'nether_star', color: '#4DD8FF', short: 'Netherite kit with Mace, Trident and Elytra', fb: [9.99, 6.49] },
-    7891630: { slug: 'star4', kind: 'rank', icon: 'nether_star', color: '#C77DFF', short: 'The best rank: Prot V netherite, 50 spawners', fb: [13.49, 8.77], hot: 'Best value' },
-    7891631: { slug: 'rare', kind: 'crate', icon: 'tripwire_hook', color: '#55FFFF', short: 'Diamond gear, crystals and pearls', fb: [0.25, 0.16] },
-    7891633: { slug: 'legendary', kind: 'crate', icon: 'tripwire_hook', color: '#FFAA00', short: 'Netherite gear, totems and gapples', fb: [0.49, 0.32] },
-    7891634: { slug: 'spawner', kind: 'crate', icon: 'tripwire_hook', color: '#FF55FF', short: 'Win up to 4x Iron Golem or 3x Evoker spawners', fb: [0.69, 0.45] },
-    7891636: { slug: 'monthly', kind: 'crate', icon: 'tripwire_hook', color: '#FF5A5A', short: 'Custom Santa Armor with abilities', fb: [1.09, 0.71], hot: 'Limited' },
-    7891642: { slug: 'winter', kind: 'crate', icon: 'tripwire_hook', color: '#6EC8FF', short: 'Custom Frost Armor, the strongest set', fb: [1.39, 0.90], hot: 'Limited' },
-    7891643: { slug: 'c350', kind: 'coins', icon: 'gold_nugget', color: '#F7C948', coins: 350, short: '350 coins for the coin shop', fb: [0.59, 0.38] },
-    7891645: { slug: 'c700', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 700, short: '700 coins for the coin shop', fb: [1.19, 0.77] },
-    7891648: { slug: 'c1500', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 1500, short: '1,500 coins, popular pack', fb: [2.29, 1.49], hot: 'Popular' },
-    7891651: { slug: 'c4000', kind: 'coins', icon: 'gold_block', color: '#F7C948', coins: 4000, short: '4,000 coins, best value', fb: [5.59, 3.63], hot: 'Best value' },
-    7891652: { slug: 'claim', kind: 'item', icon: 'golden_shovel', color: '#FFD966', short: '+1,000 claim blocks for a bigger base', fb: [1.19, 0.77] },
-    7891654: { slug: 'elytra', kind: 'item', icon: 'elytra', color: '#B9A6FF', short: 'Skip the End and fly from day one', fb: [0.89, 0.58] },
-    7891658: { slug: 'mace', kind: 'item', icon: 'mace', color: '#FF7A45', short: 'Density VII, Breach VII, Wind Burst VII', fb: [0.59, 0.38], hot: 'OP' },
-    7891663: { slug: 'money', kind: 'item', icon: 'emerald', color: '#55FF55', short: '$1,000,000 in-game money', fb: [0.25, 0.16] }
+    7891614: { slug: 'star1', kind: 'rank', icon: 'nether_star', color: '#FFD966', short: 'Starter rank with a full diamond kit', fb: [0.79, 0.63] },
+    7891626: { slug: 'star2', kind: 'rank', icon: 'nether_star', color: '#55FF55', short: 'Prot IV diamond kit and 12 spawners', fb: [4.49, 3.59] },
+    7891629: { slug: 'star3', kind: 'rank', icon: 'nether_star', color: '#4DD8FF', short: 'Netherite kit with Mace, Trident and Elytra', fb: [9.99, 7.99] },
+    7891630: { slug: 'star4', kind: 'rank', icon: 'nether_star', color: '#C77DFF', short: 'The best rank: Prot V netherite, 50 spawners', fb: [13.49, 10.79], hot: 'Best value' },
+    7891631: { slug: 'rare', kind: 'crate', icon: 'tripwire_hook', color: '#55FFFF', short: 'Diamond gear, crystals and pearls', fb: [0.25, 0.20] },
+    7891633: { slug: 'legendary', kind: 'crate', icon: 'tripwire_hook', color: '#FFAA00', short: 'Netherite gear, totems and gapples', fb: [0.49, 0.39] },
+    7891634: { slug: 'spawner', kind: 'crate', icon: 'tripwire_hook', color: '#FF55FF', short: 'Win up to 4x Iron Golem or 3x Evoker spawners', fb: [0.69, 0.55] },
+    7891636: { slug: 'monthly', kind: 'crate', icon: 'tripwire_hook', color: '#FF5A5A', short: 'Custom Santa Armor with abilities', fb: [1.09, 0.87], hot: 'Limited' },
+    7891642: { slug: 'winter', kind: 'crate', icon: 'tripwire_hook', color: '#6EC8FF', short: 'Custom Frost Armor, the strongest set', fb: [1.39, 1.11], hot: 'Limited' },
+    7891643: { slug: 'c350', kind: 'coins', icon: 'gold_nugget', color: '#F7C948', coins: 350, short: '350 coins for the coin shop', fb: [0.59, 0.47] },
+    7891645: { slug: 'c700', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 700, short: '700 coins for the coin shop', fb: [1.19, 0.95] },
+    7891648: { slug: 'c1500', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 1500, short: '1,500 coins, popular pack', fb: [2.29, 1.83], hot: 'Popular' },
+    7891651: { slug: 'c4000', kind: 'coins', icon: 'gold_block', color: '#F7C948', coins: 4000, short: '4,000 coins, best value', fb: [5.59, 4.47], hot: 'Best value' },
+    7891652: { slug: 'claim', kind: 'item', icon: 'golden_shovel', color: '#FFD966', short: '+1,000 claim blocks for a bigger base', fb: [1.19, 0.95] },
+    7891654: { slug: 'elytra', kind: 'item', icon: 'elytra', color: '#B9A6FF', short: 'Skip the End and fly from day one', fb: [0.89, 0.71] },
+    7891658: { slug: 'mace', kind: 'item', icon: 'mace', color: '#FF7A45', short: 'Density VII, Breach VII, Wind Burst VII', fb: [0.59, 0.47], hot: 'OP' },
+    7909220: { slug: 'sellwand', kind: 'item', icon: 'breeze_rod', color: '#5BC8FF', short: 'Sells a whole spawner for 2x money, 100 uses', fb: [0.56, 0.45], hot: 'New' },
+    7891663: { slug: 'money', kind: 'item', icon: 'emerald', color: '#55FF55', short: '$1,000,000 in-game money', fb: [0.25, 0.20] }
   },
 
   /* false until the perks are live on the server; ranks.html?perks shows them anyway */
-  perksLive: false,
+  perksLive: true,
+  /* shown next to the perks until they work on the server; empty it after the restart */
+  perksNote: 'New perks start with the next server update.',
   /* Rank perks on the server: [name, star1, star2, star3, star4]. '' = not included. */
   perks: [
     ["Shop sell price","1.25x","1.5x","1.75x","2x"],
