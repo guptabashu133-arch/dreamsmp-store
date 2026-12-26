@@ -35,6 +35,7 @@ window.DS = {
     7891634: { slug: 'spawner', kind: 'crate', icon: 'tripwire_hook', color: '#FF55FF', short: 'Win up to 4x Iron Golem or 3x Evoker spawners', fb: [0.69, 0.55] },
     7891636: { slug: 'monthly', kind: 'crate', icon: 'tripwire_hook', color: '#FF5A5A', short: 'Custom Santa Armor with abilities', fb: [1.09, 0.87], hot: 'Limited' },
     7891642: { slug: 'winter', kind: 'crate', icon: 'tripwire_hook', color: '#6EC8FF', short: 'Custom Frost Armor, the strongest set', fb: [1.39, 1.11], hot: 'Limited' },
+    7909219: { slug: 'money-key', kind: 'crate', icon: 'tripwire_hook', color: '#59FF00', short: 'Every spin pays $10M to $50M in-game money', fb: [1.11, 0.89], hot: 'New' },
     7891643: { slug: 'c350', kind: 'coins', icon: 'gold_nugget', color: '#F7C948', coins: 350, short: '350 coins for the coin shop', fb: [0.59, 0.47] },
     7891645: { slug: 'c700', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 700, short: '700 coins for the coin shop', fb: [1.19, 0.95] },
     7891648: { slug: 'c1500', kind: 'coins', icon: 'gold_ingot', color: '#F7C948', coins: 1500, short: '1,500 coins, popular pack', fb: [2.29, 1.83], hot: 'Popular' },
@@ -262,6 +263,11 @@ window.DS = {
       ['Firework Rocket', 5, 'RARE', 'firework_rocket', 64], ['Shulker Box', 4, 'EPIC', 'shulker_box', 1],
       ['Blaze Spawner', 4, 'EPIC', 'spawner', 8], ['Iron Golem Spawner', 3, 'LEGENDARY', 'spawner', 4],
       ['★ Evoker Spawner', 1, 'MYTHIC', 'spawner', 2], ['$5,000,000 Money', 4, 'LEGENDARY', 'gold_block', 1]
+    ] },
+    'money-key': { name: 'Money Crate', key: 'Money Key', color: '#59FF00', pkg: 7909219, loot: [
+      ['$10,000,000', 55, 'COMMON', 'gold_ingot', 1], ['$20,000,000', 25, 'RARE', 'gold_block', 1],
+      ['$30,000,000', 12, 'EPIC', 'emerald', 1], ['$40,000,000', 6, 'LEGENDARY', 'emerald_block', 1],
+      ['★ $50,000,000', 2, 'MYTHIC', 'diamond', 1]
     ] }
   },
 

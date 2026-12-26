@@ -14,7 +14,7 @@ const ALIAS = { crossbow: 'crossbow_standby', enchanted_golden_apple: 'golden_ap
 const BLOCKS = {
   obsidian: ['obsidian', 'obsidian'], glowstone: ['glowstone', 'glowstone'], spawner: ['spawner', 'spawner'],
   respawn_anchor: ['respawn_anchor_top_off', 'respawn_anchor_side4'], oak_log: ['oak_log_top', 'oak_log'],
-  beacon: ['beacon', 'beacon'], netherite_block: ['netherite_block', 'netherite_block'], gold_block: ['gold_block', 'gold_block'],
+  beacon: ['beacon', 'beacon'], netherite_block: ['netherite_block', 'netherite_block'], gold_block: ['gold_block', 'gold_block'], emerald_block: ['emerald_block', 'emerald_block'],
   shulker_box: ['shulker_top', 'shulker_side'], chest: ['chest_top', 'chest_front'], grass_block: ['grass_block_top', 'grass_block_side']
 };
 const GLINT_ALWAYS = /^(enchanted_golden_apple|nether_star|breeze_rod|experience_bottle|end_crystal)$/;
