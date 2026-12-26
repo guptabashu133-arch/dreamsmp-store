@@ -91,7 +91,7 @@ function home() {
       <div class="hero-logo"><img src="img/logo.svg" alt="DreamSMP"><span class="zz" style="right:6%;top:4%;font-size:40px">Z</span><span class="zz" style="right:2%;top:-2%;font-size:30px">z</span><span class="zz" style="right:10%;top:0;font-size:24px">z</span></div>
       <div class="ground"></div>
     </div>
-    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + 5</dd></div></dl>
+    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + ${Object.keys(D.crates).length}</dd></div></dl>
   </div></div></section>
 
   <section class="band"><div class="wrap">
