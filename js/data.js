@@ -49,14 +49,13 @@ window.DS = {
   /* false until the perks are live on the server; ranks.html?perks shows them anyway */
   perksLive: true,
   /* shown next to the perks until they work on the server; empty it after the restart */
-  perksNote: 'New perks start with the next server update.',
+  perksNote: '',
   /* Rank perks on the server: [name, star1, star2, star3, star4]. '' = not included. */
   perks: [
     ["Shop sell price","1.25x","1.5x","1.75x","2x"],
     ["Spawner sell price","","1.1x","1.25x","1.5x"],
     ["Auction listings","15","20","40","75"],
     ["Free crate key every week","","1 Rare","2 Rare","1 Legendary"],
-    ["Free Shift Key every week","","","","1"],
     ["Extra keys in a key-all","","","+1","+2"],
     ["Double ore drop chance","","5%","10%","20%"],
     ["Haste while mining","","","I","II"],
