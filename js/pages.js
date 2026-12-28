@@ -5,8 +5,8 @@ const { $, $$, esc, usd, icon, slotsHtml, head, acct } = X;
 const page = document.body.dataset.page;
 const main = $('#main');
 const TIER = { COMMON: '#AAAAAA', UNCOMMON: '#55FF55', RARE: '#55FFFF', EPIC: '#FF55FF', LEGENDARY: '#FFAA00', SPECIAL: '#FF5555', MYTHIC: '#FF4FD8' };
-const linkFor = id => { const m = D.pkg[id]; return m.kind === 'rank' ? `ranks.html#${m.slug}` : m.kind === 'crate' ? `crates.html#${m.slug}` : `package.html?id=${id}`; };
-const CAT_COL = { ranks: '#7a3fb8', crates: '#1f6f9e', coins: '#b8860b', items: '#b3461f' };
+const linkFor = id => { const m = D.pkg[id]; return m.kind === 'rank' ? `ranks.html#${m.slug}` : m.kind === 'crate' ? `crates.html#${m.slug}` : m.kind === 'farm' ? `farms.html#${m.slug}` : `package.html?id=${id}`; };
+const CAT_COL = { ranks: '#7a3fb8', crates: '#1f6f9e', coins: '#b8860b', farms: '#3f7d2c', items: '#b3461f' };
 
 /* ---------------- shared pieces ---------------- */
 function starsHtml(n) {
@@ -61,7 +61,7 @@ function fillInfo() {
 window.addEventListener('ds:account', () => { const s = $('#sbMe'); if (s) { const t = document.createElement('div'); t.innerHTML = meBox(); s.replaceWith(t.firstElementChild); } });
 function layout(html) { return `<div class="wrap page">${html}</div>${infoBand()}`; }
 function cardsFor(ids) { return `<div class="grid">${ids.map(id => X.card(id).split(`href="package.html?id=${id}"`).join(`href="${linkFor(id)}"`)).join('')}</div>`; }
-function idsInCat(cat) { const kind = { ranks: 'rank', crates: 'crate', coins: 'coins', items: 'item' }[cat]; return Object.keys(D.pkg).map(Number).filter(id => X.PK[id] && D.pkg[id].kind === kind); }
+function idsInCat(cat) { const kind = { ranks: 'rank', crates: 'crate', coins: 'coins', farms: 'farm', items: 'item' }[cat]; return Object.keys(D.pkg).map(Number).filter(id => X.PK[id] && D.pkg[id].kind === kind); }
 function qtyRow(id, label) {
   return `<div class="buy-row"><div class="qty"><button data-qd="-1" aria-label="Less">−</button><input id="kq" value="1" inputmode="numeric" aria-label="Amount"><button data-qd="1" aria-label="More">+</button></div>
     <button class="btn btn-main btn-lg" id="kAdd" data-add="${id}" data-qty="1">${label}</button></div>`;
@@ -93,6 +93,17 @@ function home() {
     </div>
     <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + ${Object.keys(D.crates).length}</dd></div></dl>
   </div></div></section>
+
+  ${farmsOver() ? '' : `<section class="band farm-band"><div class="wrap">
+    <div class="farm-home rv">
+      <a class="farm-home-pic" href="farms.html#kelp-5"><img src="img/farms/cactus-4.webp" alt="Industrial Cactus Farm" loading="lazy"><img src="img/farms/kelp-5.webp" alt="Mega Kelp Farm" loading="lazy"><img src="img/farms/snow-4.webp" alt="Industrial Snow Farm" loading="lazy"></a>
+      <div><span class="tag">New · only for ${D.farms.days} days</span>
+        <h2>A whole farm in one egg</h2>
+        <p>Hold the egg, see the farm in the world, right click and it builds itself. Kelp, cactus, sugar cane, melon, snow and basalt.</p>
+        <div class="farm-home-price">${D.farms.tiers.map(t => `<span>${t.name}<b>₹${t.inr}</b></span>`).join('')}</div>
+        <a class="btn btn-main btn-lg" href="farms.html">See all farms in 3D</a></div>
+    </div>
+  </div></section>`}
 
   <section class="band"><div class="wrap">
     <div class="sec-t rv"><div><h2>Shop by category</h2><p>Pick what you want on DreamSMP.</p></div></div>
@@ -442,6 +453,100 @@ function items() {
   fillInfo();
 }
 
+/* ---------------- FARMS ---------------- */
+const farmEnd = () => D.farms.end ? new Date(D.farms.end).getTime() : 0;
+const farmsOver = () => farmEnd() > 0 && Date.now() >= farmEnd();
+const num = n => n.toLocaleString('en-US');
+const big = n => n >= 1e6 ? '$' + +(n / 1e6).toFixed(2) + 'M' : '$' + Math.round(n / 1e3) + 'K';
+function farms() {
+  const F = D.farms, kinds = Object.keys(F.list);
+  let kind = 'kelp', tier = 1, view = null, cut = 0, night = false, spin = true, loading = 0;
+  main.innerHTML = phead('Farms', 'One egg, one whole farm. Hold it to see where the farm will stand, right click and it builds itself. Turn every farm around in 3D before you buy.', icon('melon_slice', true)) +
+    layout(`
+    <div class="farm-clock" id="fClock"></div>
+    <div class="rtabs" id="ftabs">${kinds.map(k => `<button class="rtab" data-farm="${k}" style="--c:${F.list[k].color}"><span style="width:28px;height:28px">${icon(F.list[k].icon)}</span>${F.list[k].name}</button>`).join('')}</div>
+    <div class="farm-view" id="fview">
+      <div class="screen">
+        <div class="scr-bar"><b id="fTitle"></b><span>Drag to turn · pinch or scroll to zoom</span></div>
+        <div class="viewer farm-stage day" id="fbox"><div class="stars">${starsHtml(34)}</div><div class="stage" id="fstage"></div>
+          <div class="vctl" id="fctl"><button data-sky="day" class="on">Day</button><button data-sky="night">Night</button><button data-turn class="on">Spin</button></div></div>
+        <label class="farm-cut"><span>Look inside</span><input type="range" id="fcut" min="0" max="17" value="0" aria-label="Look inside"></label>
+        <dl class="nums" id="fnums"></dl>
+      </div>
+      <div class="rank-card" id="fcard"></div>
+    </div>
+    <section class="sec rv" style="margin-top:46px"><div class="sec-t"><div><h2>How a farm works</h2><p>From the store to the first full chest.</p></div></div>
+      <div class="steps">
+        <div class="step"><i>1</i><b>Get the egg</b><small>It is given to your player after the payment. Inventory full? It waits for you.</small></div>
+        <div class="step"><i>2</i><b>Hold it</b><small>You see the farm in the world. Green fits, red does not. Left click turns it.</small></div>
+        <div class="step"><i>3</i><b>Right click</b><small>The farm builds itself, block by block, on free land or in your claim.</small></div>
+        <div class="step"><i>4</i><b>Collect</b><small>It works while somebody is near. Everything lands in the chests in the hall.</small></div>
+      </div></section>
+    <section class="sec rv"><div class="sec-t"><div><h2>All farms</h2><p>Six farms, two sizes. Only for ${F.days} days.</p></div></div><div class="grid farm-grid" id="fall"></div></section>`);
+  const pk = slug => X.PK[F.ids[slug]];
+  const canBuy = slug => !farmsOver() && farmEnd() && pk(slug);
+  const buyBtn = (slug, cls, label) => canBuy(slug) ? `<button class="btn btn-main ${cls}" data-add="${F.ids[slug]}">${label}</button>` : `<button class="btn btn-main ${cls}" disabled>${farmsOver() ? 'Sale is over' : 'Opens soon'}</button>`;
+  const price = i => `<div class="price"><b>₹${F.tiers[i].inr}</b><em>${usd(F.tiers[i].usd)}</em></div>`;
+  const clock = () => {
+    const el = $('#fClock'); if (!el) return; const left = Math.max(0, farmEnd() - Date.now()), s = Math.floor(left / 1000);
+    if (!farmEnd()) { el.innerHTML = `<div><b>Only for ${F.days} days</b><small>The farms open on the server soon. Then they are here for ${F.days} days and gone again.</small></div>`; return; }
+    if (!s) { if (!el.dataset.over) { el.dataset.over = 1; el.innerHTML = '<div><b>The farm sale is over</b><small>Every farm that was bought keeps working.</small></div>'; card(); all(); } return; }
+    const box = (v, t) => `<span><b>${String(v).padStart(2, '0')}</b><small>${t}</small></span>`;
+    el.innerHTML = `<div><b>Only for ${F.days} days</b><small>After that the farms leave the store and the server. What you bought stays yours.</small></div><div class="digits">${box(Math.floor(s / 86400), 'days')}${box(Math.floor(s % 86400 / 3600), 'hours')}${box(Math.floor(s % 3600 / 60), 'min')}${box(s % 60, 'sec')}</div>`;
+  };
+  const card = () => {
+    const f = F.list[kind], z = f.size[tier], t = F.tiers[tier], slug = kind + '-' + t.n;
+    $('#fTitle').textContent = `${t.name} ${f.name} Farm`.toUpperCase();
+    $('#fview').style.setProperty('--c', f.color);
+    $('#fnums').innerHTML = [[num(z.rate), 'items per hour'], [z.w + ' x ' + z.d, 'blocks of land'], [z.h, 'blocks high'], [num(z.blocks), 'blocks built for you']].map(([a, b]) => `<div><dt>${b}</dt><dd>${a}</dd></div>`).join('');
+    $('#fcard').innerHTML = `<div class="top"><div class="farm-ic">${icon(f.icon)}</div><h2>${t.name} ${f.name} Farm</h2><div class="sub">${esc(f.text)}</div></div>
+      <div class="body">
+        <div class="farm-size">${F.tiers.map((x, i) => `<button data-tier="${i}" class="${i === tier ? 'on' : ''}"><img src="img/farms/${kind}-${x.n}.webp" alt=""><b>${x.name}</b><small>₹${x.inr}</small></button>`).join('')}</div>
+        <ul class="perks">
+          <li><span>About ${num(z.rate)} ${f.item} per hour</span></li>
+          <li><span>Worth about ${big(z.rate * f.sell)} per hour in /sell, before your rank and sell wand bonus</span></li>
+          <li><span>${z.chests} chests, room for ${num(z.chests * 27 * 64)} items</span></li>
+          <li><span>One egg builds the whole farm, nothing to craft</span></li>
+          <li><span>Works on land that is free or claimed by you</span></li>
+        </ul>
+        ${price(tier)}
+        <div style="margin-top:14px">${buyBtn(slug, 'btn-lg btn-block', 'Add to cart')}</div>
+        <div class="upg">Given to your player in game. Be online on ${D.ip}.</div>
+      </div>`;
+  };
+  const all = () => { $('#fall').innerHTML = F.tiers.map((t, i) => kinds.map(k => { const f = F.list[k], slug = k + '-' + t.n; return `<article class="card rv in" style="--c:${f.color}">
+      <a class="vis" href="#${slug}"><span class="ribbon">${F.days} days only</span><img class="farm-pic" src="img/farms/${slug}.webp" alt="${t.name} ${f.name} Farm" loading="lazy"></a>
+      <div class="bd"><h3>${t.name} ${f.name}</h3><div class="sh">About ${num(f.size[i].rate)} ${f.item} per hour</div>${price(i)}
+      <div class="act"><a class="btn btn-ghost" href="#${slug}">3D view</a>${buyBtn(slug, '', 'Add to cart')}</div></div></article>`; }).join('')).join(''); };
+  const still = () => { $('#fstage').innerHTML = `<img class="farm-still" src="img/farms/${kind}-${F.tiers[tier].n}${night ? '-night' : ''}.webp" alt="">`; };
+  const model = async () => {
+    const slug = kind + '-' + F.tiers[tier].n, me = ++loading;
+    try {
+      if (!view) { still(); const v = await window.FARM3D.mount($('#fstage'), slug, { cut, night, spin }); view = v; if (me !== loading) await v.show(kind + '-' + F.tiers[tier].n); }
+      else { await view.cut(cut); await view.show(slug); }
+    } catch (e) { console.warn('3D farm', e); if (!view) { still(); $('.farm-cut').hidden = true; $('#fctl [data-turn]').hidden = true; } }
+  };
+  const open = (hash, jump) => {
+    const [k, n] = hash.split('-'); if (F.list[k]) { kind = k; const i = F.tiers.findIndex(t => t.n === +n); if (i >= 0) tier = i; }
+    $$('#ftabs .rtab').forEach(b => b.classList.toggle('on', b.dataset.farm === kind));
+    history.replaceState(null, '', '#' + kind + '-' + F.tiers[tier].n); card(); model();
+    if (jump) $('#ftabs').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('#ftabs').addEventListener('click', e => { const b = e.target.closest('[data-farm]'); if (b) open(b.dataset.farm + '-' + F.tiers[tier].n); });
+  $('#fcard').addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (b) open(kind + '-' + F.tiers[+b.dataset.tier].n); });
+  $('#fall').addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); open(a.getAttribute('href').slice(1), true); } });
+  $('#fctl').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.sky) { night = b.dataset.sky === 'night'; $$('#fctl [data-sky]').forEach(x => x.classList.toggle('on', x === b)); $('#fbox').classList.toggle('day', !night); $('#fbox').classList.toggle('night', night); view ? view.night(night) : still(); }
+    else { spin = !spin; b.classList.toggle('on', spin); view?.spin(spin); }
+  });
+  let ask; $('#fcut').addEventListener('input', e => { cut = +e.target.value; if (ask) return; ask = requestAnimationFrame(() => { ask = 0; view?.cut(cut); }); });
+  window.addEventListener('hashchange', () => open(location.hash.slice(1), true));
+  open(location.hash.slice(1)); all(); clock(); setInterval(clock, 1000);
+  X.loadPackages().then(() => { card(); all(); });
+  fillInfo();
+}
+
 /* ---------------- PACKAGE ---------------- */
 const ITEM_INFO = {
   claim: { t: 'Claim more land for your base.', li: ['+1,000 claim blocks added to your account', 'Stacks with blocks you earn by playing', 'Protect a bigger base from griefers'] },
@@ -453,7 +558,7 @@ function pkgPage() {
   const id = +new URLSearchParams(location.search).get('id');
   const m = D.pkg[id];
   if (!m) { main.innerHTML = `<div class="wrap doc"><h1>Not found</h1><p>This package doesn't exist. <a href="index.html">Back to store</a></p></div>`; return; }
-  if (m.kind === 'rank' || m.kind === 'crate') { location.replace(linkFor(id)); return; }
+  if (m.kind === 'rank' || m.kind === 'crate' || m.kind === 'farm') { location.replace(linkFor(id)); return; }
   const render = () => {
     const p = X.PK[id]; if (!p) return;
     const info = m.kind === 'coins' ? { t: `${m.coins.toLocaleString()} coins for the DreamSMP coin shop.`, li: [`${m.coins.toLocaleString()} coins added to your account`, 'Given right after payment', 'Spend them in the coin shop'] } : ITEM_INFO[m.slug];
@@ -473,5 +578,5 @@ function pkgPage() {
   X.loadPackages().then(render);
 }
 
-({ home, ranks, crates, coins, items, package: pkgPage })[page]?.();
+({ home, ranks, crates, coins, farms, items, package: pkgPage })[page]?.();
 })();

@@ -21,6 +21,7 @@ window.DS = {
     ranks: { id: 3529302, name: 'Ranks', page: 'ranks.html', icon: 'nether_star', blurb: 'Rank tag + a full kit, one time only' },
     crates: { id: 3529305, name: 'Crate Keys', page: 'crates.html', icon: 'tripwire_hook', blurb: 'Custom armor, spawners and OP loot' },
     coins: { id: 3529306, name: 'Coins', page: 'coins.html', icon: 'gold_nugget', blurb: 'Spend them in the coin shop' },
+    farms: { id: 0, name: 'Farms', page: 'farms.html', icon: 'melon_slice', blurb: 'Whole farms from one egg, 7 days only' },
     items: { id: 3529307, name: 'Items', page: 'items.html', icon: 'mace', blurb: 'Elytra, OP Mace, money and land' }
   },
 
@@ -45,6 +46,22 @@ window.DS = {
     7891658: { slug: 'mace', kind: 'item', icon: 'mace', color: '#FF7A45', short: 'Density VII, Breach VII, Wind Burst VII', fb: [0.59, 0.47], hot: 'OP' },
     7909220: { slug: 'sellwand', kind: 'item', icon: 'breeze_rod', color: '#5BC8FF', short: 'Sells a whole spawner for 2x money, 100 uses', fb: [0.56, 0.45], hot: 'New' },
     7891663: { slug: 'money', kind: 'item', icon: 'emerald', color: '#55FF55', short: '$1,000,000 in-game money', fb: [0.25, 0.20] }
+  },
+
+  /* Farms: 12 packages, sold for 7 days. end = '' until they are open; ids = Tebex packages, filled in with the packages.
+     Size, speed and chests are the ones of the plugin on the server (DreamFarms). */
+  farms: {
+    end: '', days: 7,
+    tiers: [{ n: 4, name: 'Industrial', inr: 400, usd: 4.44 }, { n: 5, name: 'Mega', inr: 800, usd: 8.89 }],
+    ids: {},
+    list: {
+      kelp: { name: 'Kelp', color: '#4FD1A5', icon: 'kelp', item: 'kelp', sell: 5, text: 'Glass tanks full of kelp in a sea temple.', size: [{ w: 21, d: 19, h: 48, blocks: 12118, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 20094, rate: 420000, chests: 96 }] },
+      cactus: { name: 'Cactus', color: '#7ED957', icon: 'cactus', item: 'cactus', sell: 10, text: 'Desert tower with cactus on every floor.', size: [{ w: 21, d: 19, h: 54, blocks: 9179, rate: 180000, chests: 48 }, { w: 41, d: 19, h: 48, blocks: 15105, rate: 330000, chests: 96 }] },
+      sugarcane: { name: 'Sugar Cane', color: '#A8E06C', icon: 'sugar_cane', item: 'sugar cane', sell: 15, text: 'White quartz floors, observers and pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 10952, rate: 130000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 18187, rate: 240000, chests: 96 }] },
+      melon: { name: 'Melon', color: '#FF6F61', icon: 'melon_slice', item: 'melons', sell: 45, text: 'Mud brick barn, melons pushed out by pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 11731, rate: 43000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 19491, rate: 80000, chests: 96 }] },
+      snow: { name: 'Snow', color: '#8FD3FF', icon: 'snowball', item: 'snow blocks', sell: 2, text: 'Snow golems at work behind packed ice.', size: [{ w: 21, d: 19, h: 48, blocks: 10712, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 17766, rate: 420000, chests: 96 }] },
+      basalt: { name: 'Basalt', color: '#FF9A3C', icon: 'basalt', item: 'basalt', sell: 20, text: 'Lava, blue ice and a volcano on the roof.', size: [{ w: 21, d: 19, h: 34, blocks: 7718, rate: 115000, chests: 48 }, { w: 41, d: 19, h: 34, blocks: 14937, rate: 230000, chests: 96 }] },
+    }
   },
 
   /* false until the perks are live on the server; ranks.html?perks shows them anyway */
@@ -279,3 +296,11 @@ window.DS = {
     money: ['emerald', 1, '$1,000,000 Money', '']
   }
 };
+/* one entry per farm package, so cart and cards know them like every other package */
+(() => {
+  const F = DS.farms;
+  for (const [k, f] of Object.entries(F.list)) F.tiers.forEach((t, i) => {
+    const slug = k + '-' + t.n, id = F.ids[slug]; if (!id) return;
+    DS.pkg[id] = { slug, kind: 'farm', icon: f.icon, color: f.color, inr: t.inr, short: 'About ' + f.size[i].rate.toLocaleString('en-US') + ' ' + f.item + ' per hour', fb: [t.usd, t.usd], hot: F.days + ' days only' };
+  });
+})();

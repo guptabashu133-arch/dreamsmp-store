@@ -15,7 +15,7 @@ const BLOCKS = {
   obsidian: ['obsidian', 'obsidian'], glowstone: ['glowstone', 'glowstone'], spawner: ['spawner', 'spawner'],
   respawn_anchor: ['respawn_anchor_top_off', 'respawn_anchor_side4'], oak_log: ['oak_log_top', 'oak_log'],
   beacon: ['beacon', 'beacon'], netherite_block: ['netherite_block', 'netherite_block'], gold_block: ['gold_block', 'gold_block'], emerald_block: ['emerald_block', 'emerald_block'],
-  shulker_box: ['shulker_top', 'shulker_side'], chest: ['chest_top', 'chest_front'], grass_block: ['grass_block_top', 'grass_block_side']
+  shulker_box: ['shulker_top', 'shulker_side'], chest: ['chest_top', 'chest_front'], cactus: ['cactus_top', 'cactus_side'], basalt: ['basalt_top', 'basalt_side'], grass_block: ['grass_block_top', 'grass_block_side']
 };
 const GLINT_ALWAYS = /^(enchanted_golden_apple|nether_star|breeze_rod|experience_bottle|end_crystal)$/;
 let cubeN = 0;
@@ -129,12 +129,15 @@ const orig = p => (p.base_price || 0) + (p.discount || 0);
 const pct = p => p.discount > 0 ? Math.round(p.discount / orig(p) * 100) : 0;
 const cleanName = n => String(n || '').replace(/^[✯⚔❄🎅\s]+/u, '').trim();
 function priceHtml(p) {
+  const m = D.pkg[p.id];
+  if (m?.inr) return `<b>₹${m.inr}</b>${p.discount > 0 ? `<s>₹${Math.round(orig(p) * D.inr)}</s>` : ''}<em>${usd(p.total_price)}</em>`;
   return `<b>${usd(p.total_price)}</b>${p.discount > 0 ? `<s>${usd(orig(p))}</s>` : ''}<em>${inr(p.total_price)}</em>`;
 }
 function visual(id, size = '') {
   const m = D.pkg[id] || {};
   if (m.kind === 'rank') return `<span class="stars-badge">${D.ranks[m.slug].stars}</span>`;
   if (m.kind === 'crate') return keyIcon(m.color, size);
+  if (m.kind === 'farm') return `<img class="farm-pic" src="img/farms/${m.slug}.webp" alt="" loading="lazy">`;
   return icon(m.icon || 'chest', m.kind === 'crate' || m.slug === 'mace' || m.slug === 'elytra', size);
 }
 function card(id) {
@@ -174,7 +177,7 @@ function cartTotal() { return cart.reduce((s, i) => s + (PK[i.id]?.total_price |
 /* ---------------- layout ---------------- */
 function header() {
   const a = acct.get();
-  const nav = [['index.html', 'Home', 'grass_block'], ['ranks.html', 'Ranks', 'nether_star'], ['crates.html', 'Crates', 'tripwire_hook'], ['coins.html', 'Coins', 'gold_nugget'], ['items.html', 'Items', 'mace']];
+  const nav = [['index.html', 'Home', 'grass_block'], ['ranks.html', 'Ranks', 'nether_star'], ['crates.html', 'Crates', 'tripwire_hook'], ['coins.html', 'Coins', 'gold_nugget'], ['farms.html', 'Farms', 'melon_slice'], ['items.html', 'Items', 'mace']];
   const navIcon = i => i === 'grass_block' ? `<span style="width:20px;height:20px;display:block">${cube('grass_block_top', 'grass_block_side')}</span>` : `<img class="px" src="${T(i)}" alt="">`;
   return `
   <div class="strip" id="strip"><div class="strip-in"><span class="pill">-${D.salePct}%</span><span>🎄 <b>${D.saleName}</b> on everything</span><span class="cd" id="cd">ends in <b data-t="d">0d</b><b data-t="h">00h</b><b data-t="m">00m</b><b data-t="s">00s</b></span></div></div>
@@ -195,7 +198,7 @@ function footer() {
     <div class="ftr-in">
       <div><a class="brand" href="index.html"><img src="img/logo.svg" alt=""><div><b>Dream<span>SMP</span></b><small>OFFICIAL STORE</small></div></a>
         <p>Survival with custom crates, ranks and events. Every purchase helps keep DreamSMP online. Thank you for supporting us!</p></div>
-      <div><h4>Store</h4><a href="ranks.html">Ranks</a><a href="crates.html">Crate Keys</a><a href="coins.html">Coins</a><a href="items.html">Items</a></div>
+      <div><h4>Store</h4><a href="ranks.html">Ranks</a><a href="crates.html">Crate Keys</a><a href="coins.html">Coins</a><a href="farms.html">Farms</a><a href="items.html">Items</a></div>
       <div><h4>Help</h4><a href="index.html#how">How delivery works</a><a href="index.html#faq">FAQ</a>${D.discord ? `<a href="${esc(D.discord)}" target="_blank" rel="noopener">Discord support</a>` : ''}<a href="#" data-copyip>Server IP: ${D.ip}</a></div>
       <div><h4>Legal</h4><a href="terms.html">Terms of Service</a><a href="privacy.html">Privacy Policy</a><a href="refund.html">Refund Policy</a></div>
     </div>
@@ -308,7 +311,7 @@ function renderDrawer() {
     const p = PK[i.id]; const m = D.pkg[i.id] || {}; if (!p) return '';
     const vis = m.kind === 'rank' ? `<span class="st">${D.ranks[m.slug].stars}</span>` : visual(i.id);
     return `<div class="ci" style="--c:${m.color}"><div class="vis">${vis}</div>
-      <div><b>${esc(cleanName(p.name))}</b><small>${usd(p.total_price)}${i.q > 1 ? ' each' : ''}</small>
+      <div><b>${esc(cleanName(p.name))}</b><small>${m.inr ? '₹' + m.inr + ' · ' : ''}${usd(p.total_price)}${i.q > 1 ? ' each' : ''}</small>
       ${isRank(i.id) ? '' : `<div class="q"><button data-q="${i.id}" data-d="-1">−</button><span>${i.q}</span><button data-q="${i.id}" data-d="1">+</button></div>`}</div>
       <button class="rm" data-rm="${i.id}">Remove</button></div>`;
   }).join('');
