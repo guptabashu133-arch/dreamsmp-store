@@ -51,7 +51,7 @@ window.DS = {
   /* Farms: 12 packages, sold for 7 days. end = '' until they are open; ids = Tebex packages, filled in with the packages.
      Size, speed and chests are the ones of the plugin on the server (DreamFarms). */
   farms: {
-    end: '', days: 7,
+    end: '2027-01-04T18:29:00Z', days: 7,
     tiers: [{ n: 4, name: 'Industrial', inr: 400, usd: 4.44 }, { n: 5, name: 'Mega', inr: 800, usd: 8.89 }],
     ids: {
       'kelp-4': 7919021, 'kelp-5': 7919022, 'cactus-4': 7919024, 'cactus-5': 7919025, 'sugarcane-4': 7919026, 'sugarcane-5': 7919027,
