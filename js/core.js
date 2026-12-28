@@ -348,7 +348,7 @@ let toastT;
 function toast(html, ic) {
   $('.toast')?.remove();
   const t = document.createElement('div'); t.className = 'toast';
-  t.innerHTML = (ic ? `<img class="px" src="${T(ALIAS[ic] || ic)}" alt="" onerror="this.remove()">` : '') + `<span>${html}</span>`;
+  t.innerHTML = (ic ? `<img class="px" src="${T(ALIAS[ic] || BLOCKS[ic]?.[1] || ic)}" alt="" onerror="this.remove()">` : '') + `<span>${html}</span>`;
   document.body.appendChild(t); clearTimeout(toastT); toastT = setTimeout(() => t.remove(), 2600);
 }
 
