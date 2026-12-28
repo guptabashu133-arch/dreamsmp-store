@@ -82,7 +82,7 @@ function home() {
     ${floats.map(([it, x, y], i) => `<span class="float-item" style="left:${x}%;top:${y}%;animation-delay:${i * .8}s">${icon(it, true)}</span>`).join('')}
     <div class="hero-in">
       <div>
-        <span class="tag">🎄 ${D.salePct ? `Christmas Sale · ${D.salePct}% off everything` : `Official DreamSMP store`}</span>
+        <span class="tag">🎄 ${D.salePct ? `Christmas Sale · ${D.salePct}% off ranks, keys and more` : `Official DreamSMP store`}</span>
         <h1>Dream big.<br><em>Play legendary.</em></h1>
         <p class="lead">Ranks with full kits, crate keys with custom Santa and Frost armor, coins and OP items. Paid safely, given to your player in game.</p>
         <div class="hero-cta"><a class="btn btn-main btn-lg" href="ranks.html">Browse ranks</a><a class="btn btn-ghost btn-lg" href="crates.html">See crate loot</a></div>
@@ -91,7 +91,7 @@ function home() {
       <div class="hero-logo"><img src="img/logo.svg" alt="DreamSMP"><span class="zz" style="right:6%;top:4%;font-size:40px">Z</span><span class="zz" style="right:2%;top:-2%;font-size:30px">z</span><span class="zz" style="right:10%;top:0;font-size:24px">z</span></div>
       <div class="ground"></div>
     </div>
-    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off everything</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + ${Object.keys(D.crates).length}</dd></div></dl>
+    <dl class="nums"><div><dt>players online now</dt><dd class="g" id="nOn">–</dd></div><div><dt>off ranks, keys and more</dt><dd class="y">${D.salePct}%</dd></div><div><dt>left in the sale</dt><dd id="nEnd">–</dd></div><div><dt>ranks and crate keys</dt><dd>4 + ${Object.keys(D.crates).length}</dd></div></dl>
   </div></div></section>
 
   ${farmsOver() ? '' : `<section class="band farm-band"><div class="wrap">

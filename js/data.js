@@ -21,7 +21,7 @@ window.DS = {
     ranks: { id: 3529302, name: 'Ranks', page: 'ranks.html', icon: 'nether_star', blurb: 'Rank tag + a full kit, one time only' },
     crates: { id: 3529305, name: 'Crate Keys', page: 'crates.html', icon: 'tripwire_hook', blurb: 'Custom armor, spawners and OP loot' },
     coins: { id: 3529306, name: 'Coins', page: 'coins.html', icon: 'gold_nugget', blurb: 'Spend them in the coin shop' },
-    farms: { id: 0, name: 'Farms', page: 'farms.html', icon: 'melon_slice', blurb: 'Whole farms from one egg, 7 days only' },
+    farms: { id: 3537174, name: 'Farms', page: 'farms.html', icon: 'melon_slice', blurb: 'Whole farms from one egg, 7 days only' },
     items: { id: 3529307, name: 'Items', page: 'items.html', icon: 'mace', blurb: 'Elytra, OP Mace, money and land' }
   },
 
@@ -53,7 +53,10 @@ window.DS = {
   farms: {
     end: '', days: 7,
     tiers: [{ n: 4, name: 'Industrial', inr: 400, usd: 4.44 }, { n: 5, name: 'Mega', inr: 800, usd: 8.89 }],
-    ids: {},
+    ids: {
+      'kelp-4': 7919021, 'kelp-5': 7919022, 'cactus-4': 7919024, 'cactus-5': 7919025, 'sugarcane-4': 7919026, 'sugarcane-5': 7919027,
+      'melon-4': 7919028, 'melon-5': 7919029, 'snow-4': 7919031, 'snow-5': 7919033, 'basalt-4': 7919034, 'basalt-5': 7919035
+    },
     list: {
       kelp: { name: 'Kelp', color: '#4FD1A5', icon: 'kelp', item: 'kelp', sell: 5, text: 'Glass tanks full of kelp in a sea temple.', size: [{ w: 21, d: 19, h: 48, blocks: 12118, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 20094, rate: 420000, chests: 96 }] },
       cactus: { name: 'Cactus', color: '#7ED957', icon: 'cactus', item: 'cactus', sell: 10, text: 'Desert tower with cactus on every floor.', size: [{ w: 21, d: 19, h: 54, blocks: 9179, rate: 180000, chests: 48 }, { w: 41, d: 19, h: 48, blocks: 15105, rate: 330000, chests: 96 }] },
