@@ -58,12 +58,12 @@ window.DS = {
       'melon-4': 7919028, 'melon-5': 7919029, 'snow-4': 7919031, 'snow-5': 7919033, 'basalt-4': 7919034, 'basalt-5': 7919035
     },
     list: {
-      kelp: { name: 'Kelp', color: '#4FD1A5', icon: 'kelp', item: 'kelp', sell: 5, text: 'Glass tanks full of kelp in a sea temple.', size: [{ w: 21, d: 19, h: 48, blocks: 12118, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 20094, rate: 420000, chests: 96 }] },
-      cactus: { name: 'Cactus', color: '#7ED957', icon: 'cactus', item: 'cactus', sell: 10, text: 'Desert tower with cactus on every floor.', size: [{ w: 21, d: 19, h: 54, blocks: 9179, rate: 180000, chests: 48 }, { w: 41, d: 19, h: 48, blocks: 15105, rate: 330000, chests: 96 }] },
-      sugarcane: { name: 'Sugar Cane', color: '#A8E06C', icon: 'sugar_cane', item: 'sugar cane', sell: 15, text: 'White quartz floors, observers and pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 10952, rate: 130000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 18187, rate: 240000, chests: 96 }] },
-      melon: { name: 'Melon', color: '#FF6F61', icon: 'melon_slice', item: 'melons', sell: 45, text: 'Mud brick barn, melons pushed out by pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 11731, rate: 43000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 19491, rate: 80000, chests: 96 }] },
-      snow: { name: 'Snow', color: '#8FD3FF', icon: 'snowball', item: 'snow blocks', sell: 2, text: 'Snow golems at work behind packed ice.', size: [{ w: 21, d: 19, h: 48, blocks: 10712, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 17766, rate: 420000, chests: 96 }] },
-      basalt: { name: 'Basalt', color: '#FF9A3C', icon: 'basalt', item: 'basalt', sell: 20, text: 'Lava, blue ice and a volcano on the roof.', size: [{ w: 21, d: 19, h: 34, blocks: 7718, rate: 115000, chests: 48 }, { w: 41, d: 19, h: 34, blocks: 14937, rate: 230000, chests: 96 }] },
+      kelp: { name: 'Kelp', color: '#4FD1A5', icon: 'kelp', item: 'kelp', sell: 24, text: 'Glass tanks full of kelp in a sea temple.', size: [{ w: 21, d: 19, h: 48, blocks: 12118, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 20094, rate: 420000, chests: 96 }] },
+      cactus: { name: 'Cactus', color: '#7ED957', icon: 'cactus', item: 'cactus', sell: 31, text: 'Desert tower with cactus on every floor.', size: [{ w: 21, d: 19, h: 54, blocks: 9179, rate: 180000, chests: 48 }, { w: 41, d: 19, h: 48, blocks: 15105, rate: 330000, chests: 96 }] },
+      sugarcane: { name: 'Sugar Cane', color: '#A8E06C', icon: 'sugar_cane', item: 'sugar cane', sell: 42, text: 'White quartz floors, observers and pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 10952, rate: 130000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 18187, rate: 240000, chests: 96 }] },
+      melon: { name: 'Melon', color: '#FF6F61', icon: 'melon_slice', item: 'melons', sell: 125, text: 'Mud brick barn, melons pushed out by pistons.', size: [{ w: 21, d: 19, h: 48, blocks: 11731, rate: 43000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 19491, rate: 80000, chests: 96 }] },
+      snow: { name: 'Snow', color: '#8FD3FF', icon: 'snowball', item: 'snow blocks', sell: 24, text: 'Snow golems at work behind packed ice.', size: [{ w: 21, d: 19, h: 48, blocks: 10712, rate: 240000, chests: 48 }, { w: 41, d: 19, h: 43, blocks: 17766, rate: 420000, chests: 96 }] },
+      basalt: { name: 'Basalt', color: '#FF9A3C', icon: 'basalt', item: 'basalt', sell: 87, text: 'Lava, blue ice and a volcano on the roof.', size: [{ w: 21, d: 19, h: 34, blocks: 7718, rate: 115000, chests: 48 }, { w: 41, d: 19, h: 34, blocks: 14937, rate: 230000, chests: 96 }] },
     }
   },
 
