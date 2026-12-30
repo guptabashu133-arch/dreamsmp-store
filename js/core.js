@@ -157,6 +157,8 @@ function card(id) {
 /* ---------------- cart ---------------- */
 const CART_KEY = 'dsmp_cart2';
 let cart = (() => { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch { return []; } })();
+const MAX_Q = 50; // Tebex refuses an order with more than 50 of one product
+for (const i of cart) if (i.q > MAX_Q) i.q = MAX_Q;
 const saveCart = () => { localStorage.setItem(CART_KEY, JSON.stringify(cart)); renderCartCount(); if (!$('#drawer').hidden) renderDrawer(); };
 const isRank = id => D.pkg[id]?.kind === 'rank';
 function addToCart(id, q = 1) {
@@ -165,7 +167,10 @@ function addToCart(id, q = 1) {
   if (isRank(id)) {
     cart = cart.filter(i => !isRank(i.id) || i.id === id); // one rank at a time
     if (!it) cart.push({ id, q: 1 });
-  } else if (it) it.q = Math.min(99, it.q + q); else cart.push({ id, q });
+  } else {
+    if ((it ? it.q : 0) + q > MAX_Q) { if (it) it.q = MAX_Q; else cart.push({ id, q: MAX_Q }); saveCart(); return toast(`You can buy up to ${MAX_Q} of one item per order`, D.pkg[id]?.icon); }
+    if (it) it.q += q; else cart.push({ id, q });
+  }
   saveCart();
   const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
   const p = PK[id];
@@ -312,7 +317,7 @@ function renderDrawer() {
     const vis = m.kind === 'rank' ? `<span class="st">${D.ranks[m.slug].stars}</span>` : visual(i.id);
     return `<div class="ci" style="--c:${m.color}"><div class="vis">${vis}</div>
       <div><b>${esc(cleanName(p.name))}</b><small>${m.inr ? '₹' + m.inr + ' · ' : ''}${usd(p.total_price)}${i.q > 1 ? ' each' : ''}</small>
-      ${isRank(i.id) ? '' : `<div class="q"><button data-q="${i.id}" data-d="-1">−</button><span>${i.q}</span><button data-q="${i.id}" data-d="1">+</button></div>`}</div>
+      ${isRank(i.id) ? '' : `<div class="q"><button data-q="${i.id}" data-d="-1">−</button><span>${i.q}</span><button data-q="${i.id}" data-d="1"${i.q >= MAX_Q ? ' disabled style="opacity:.4;cursor:default"' : ''}>+</button></div>${i.q >= MAX_Q ? `<small>Max ${MAX_Q} per order</small>` : ''}`}</div>
       <button class="rm" data-rm="${i.id}">Remove</button></div>`;
   }).join('');
   const a = acct.get(); const t = cartTotal();
@@ -335,7 +340,10 @@ async function checkout() {
     const here = location.origin + location.pathname.replace(/[^/]*$/, '');
     const b = await post(`${D.api}/accounts/${D.token}/baskets`, { complete_url: here + 'index.html?paid=1', cancel_url: location.href, complete_auto_redirect: true, username: a.name });
     const ident = b.data.ident;
-    for (const i of cart) await post(`${D.api}/baskets/${ident}/packages`, { package_id: i.id, quantity: i.q });
+    for (const i of cart) {
+      try { await post(`${D.api}/baskets/${ident}/packages`, { package_id: i.id, quantity: i.q }); }
+      catch (e) { throw new Error(`${cleanName(PK[i.id]?.name || 'an item that is no longer sold')} - ${e.message}`); }
+    }
     const g = await fetch(`${D.api}/accounts/${D.token}/baskets/${ident}`).then(r => r.json());
     const url = g.data?.links?.checkout;
     if (!url) throw new Error('No checkout link yet');
@@ -377,7 +385,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-add],[data-q],[data-rm],[data-close],[data-login],[data-logout],[data-ed],[data-copyip],#cartBtn,#checkout,#lgGo,#acctBtn,#burger,#ov');
   if (!t) { $('#acctMenu') && ($('#acctMenu').hidden = true); return; }
   if (t.dataset.add) { e.preventDefault(); addToCart(t.dataset.add, +(t.dataset.qty || 1)); }
-  else if (t.dataset.q) { const it = cart.find(i => i.id === +t.dataset.q); if (it) { it.q += +t.dataset.d; if (it.q < 1) cart = cart.filter(x => x !== it); saveCart(); } }
+  else if (t.dataset.q) { const it = cart.find(i => i.id === +t.dataset.q); if (it) { it.q = Math.min(MAX_Q, it.q + +t.dataset.d); if (it.q < 1) cart = cart.filter(x => x !== it); saveCart(); } }
   else if (t.dataset.rm) { cart = cart.filter(i => i.id !== +t.dataset.rm); saveCart(); }
   else if ('close' in t.dataset || t.id === 'ov') closeAll();
   else if ('login' in t.dataset) { e.stopPropagation(); openLogin(!$('#drawer').hidden ? () => openCart() : null); }
@@ -395,7 +403,10 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); 
 
 /* ---------------- boot ---------------- */
 mountShell();
-loadPackages().then(() => { renderCartCount(); window.dispatchEvent(new Event('ds:packages')); });
+loadPackages().then(() => {
+  const sold = cart.filter(i => PK[i.id]); // an item that left the store stayed in old carts, invisible, and stopped the checkout
+  if (Object.keys(PK).length && sold.length !== cart.length) { cart = sold; saveCart(); }
+  renderCartCount(); window.dispatchEvent(new Event('ds:packages')); });
 if (new URLSearchParams(location.search).has('paid')) {
   cart = []; saveCart(); history.replaceState(null, '', location.pathname);
   setTimeout(() => toast('🎉 Thank you! Your items will arrive in-game in a moment.'), 500);
