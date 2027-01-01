@@ -9,11 +9,11 @@ window.DS = {
   discord: '',                          // Discord invite link, e.g. https://discord.gg/xxxx
   supportEmail: '',                     // support email shown on policy pages
   /* the first one that has not ended is shown (same dates as the sales in Tebex) */
-  sales: [{ pct: 20, end: '2026-12-31T18:29:00Z' }],
+  sales: [{ pct: 30, end: '2027-01-01T18:29:00Z' }],
   get sale() { return this.sales.find(s => Date.now() < new Date(s.end)) || { pct: 0, end: 0 }; },
   get salePct() { return this.sale.pct; },
   get saleEnd() { return this.sale.end; },
-  saleName: 'Christmas Sale',
+  saleName: 'New Year Sale',
   inr: 90,
   bedrockPrefix: '.',
 
